@@ -34,6 +34,8 @@ export function Hero() {
               <span className="hero-name-alt">Abbara</span>
             </h1>
 
+            <p className="hero-availability">{pick(copy.availability)}</p>
+
             <div className="hero-meta">
               <p>
                 {pick(role)} <span className="hero-sep">|</span> {pick(copy.basedIn)} {pick(location)}
@@ -44,6 +46,9 @@ export function Hero() {
               <Link className="btn btn-primary" to="/contact">
                 {pick(copy.talk)}
               </Link>
+              <a className="btn btn-outline" href="/CV_Nossayba_Abbara.pdf" download>
+                {pick(copy.downloadCv)}
+              </a>
               <button className="btn btn-outline" onClick={() => scrollTo("projects")}>
                 {pick(copy.myWork)}
               </button>

@@ -2,6 +2,8 @@ import type { Bi } from "../lib/LanguageContext";
 
 export type Project = {
   slug: string;
+  /** Which project group the card is listed under. */
+  category: "professional" | "personal";
   name: Bi<string>;
   tagline: Bi<string>;
   year: string;
@@ -23,21 +25,83 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "tolllga",
-    name: { en: "Tolllga", fr: "Tolllga" },
+    slug: "supportflow",
+    category: "personal",
+    name: { en: "SupportFlow", fr: "SupportFlow" },
     tagline: {
-      en: "A weighing-station management system for a cross-platform .NET MAUI client, built around live hardware input.",
-      fr: "Un système de gestion de pesées pour un client multiplateforme .NET MAUI, conçu autour de données matérielles en temps réel.",
+      en: "Support ticket REST API: JWT authentication, 3 roles with access control, pagination and filtering, 60 automated tests (unit and integration).",
+      fr: "API REST de gestion de tickets de support : authentification JWT, 3 rôles avec contrôle d’accès, pagination et filtres, 60 tests automatisés (unitaires et d’intégration).",
+    },
+    year: "2026",
+    role: { en: "Sole developer", fr: "Développeuse unique" },
+    stack: ["ASP.NET Core", "PostgreSQL", "JWT", "xUnit"],
+    repo: "https://github.com/Nossayba-dev/SupportFlow",
+    summary: {
+      en: "SupportFlow is a REST API for managing support tickets, built with ASP.NET Core and PostgreSQL — role-based access, JWT authentication, and a test suite covering the core flows end to end.",
+      fr: "SupportFlow est une API REST de gestion de tickets de support, construite avec ASP.NET Core et PostgreSQL — contrôle d’accès par rôle, authentification JWT et une suite de tests couvrant les flux principaux de bout en bout.",
+    },
+    overview: {
+      en: [
+        "The API handles the full lifecycle of a support ticket: creation, assignment, status changes and resolution, with three roles — client, agent and administrator — each seeing and doing only what their role allows.",
+        "Authentication runs on JWT, with claims carrying the user's role so every endpoint can enforce access control without a round trip to the database. Listing endpoints support pagination and filtering, so the API stays usable once there are thousands of tickets instead of a dozen.",
+        "The project carries 60 automated tests — unit tests around the business logic and integration tests that exercise the real HTTP pipeline — so changes to the API can be made with confidence rather than by hand-checking every endpoint.",
+      ],
+      fr: [
+        "L’API gère le cycle de vie complet d’un ticket de support : création, assignation, changements de statut et résolution, avec trois rôles — client, agent et administrateur — chacun ne voyant et ne pouvant faire que ce que son rôle autorise.",
+        "L’authentification repose sur JWT, avec le rôle de l’utilisateur porté dans les claims afin que chaque endpoint applique le contrôle d’accès sans aller interroger la base de données. Les endpoints de listing prennent en charge la pagination et le filtrage, pour que l’API reste utilisable avec des milliers de tickets et pas seulement une dizaine.",
+        "Le projet compte 60 tests automatisés — des tests unitaires sur la logique métier et des tests d’intégration qui passent par le vrai pipeline HTTP — pour pouvoir faire évoluer l’API avec confiance plutôt qu’en vérifiant chaque endpoint à la main.",
+      ],
+    },
+    highlights: [
+      {
+        title: { en: "Role-based ticket workflow", fr: "Flux de tickets basé sur les rôles" },
+        body: {
+          en: "Three roles — client, agent, administrator — each with a distinct set of permitted actions on a ticket, enforced at the API level rather than trusted to the client.",
+          fr: "Trois rôles — client, agent, administrateur — chacun avec un ensemble distinct d’actions autorisées sur un ticket, appliqué au niveau de l’API plutôt que délégué au client.",
+        },
+      },
+      {
+        title: { en: "JWT authentication", fr: "Authentification JWT" },
+        body: {
+          en: "Stateless authentication with the user's role embedded in the token, so access control doesn't need a database lookup on every request.",
+          fr: "Authentification sans état avec le rôle de l’utilisateur intégré au jeton, pour que le contrôle d’accès ne nécessite pas d’interroger la base de données à chaque requête.",
+        },
+      },
+      {
+        title: { en: "Pagination & filtering", fr: "Pagination et filtrage" },
+        body: {
+          en: "Ticket listing endpoints support paging and filters, keeping responses fast and predictable regardless of how many tickets exist.",
+          fr: "Les endpoints de listing des tickets prennent en charge la pagination et les filtres, pour des réponses rapides et prévisibles quel que soit le nombre de tickets.",
+        },
+      },
+      {
+        title: { en: "60 automated tests", fr: "60 tests automatisés" },
+        body: {
+          en: "Unit tests cover the business logic and integration tests exercise the real HTTP pipeline, catching regressions before they reach production.",
+          fr: "Les tests unitaires couvrent la logique métier et les tests d’intégration passent par le vrai pipeline HTTP, pour détecter les régressions avant qu’elles n’atteignent la production.",
+        },
+      },
+    ],
+  },
+  {
+    slug: "industrial-solution",
+    category: "professional",
+    name: {
+      en: "Cross-platform industrial solution (private project)",
+      fr: "Solution industrielle multiplateforme (projet privé)",
+    },
+    tagline: {
+      en: "Two Windows and Android apps: real-time data acquisition from measuring equipment (serial, USB, RS485), offline storage with server sync, ESC/POS thermal printing.",
+      fr: "Deux applications Windows et Android : acquisition de données en temps réel depuis des équipements de mesure (série, USB, RS485), stockage hors ligne avec synchronisation serveur, impression thermique ESC/POS.",
     },
     year: "2026",
     role: { en: "Developer — internship project", fr: "Développeuse — projet de stage" },
-    stack: [".NET MAUI", "Blazor Hybrid", "C#", "SQLite", "Serial / USB", "Windows", "Android"],
+    stack: [".NET MAUI", "Blazor Hybrid", "SQLite"],
     confidential: true,
     accent: "green",
-    logo: "/tolllga-logo.png",
     summary: {
-      en: "Tolllga is a weighing-station management system I built during my internship at Advanced Quantum Technology. The application and its source stay private, so what follows is about the engineering behind it rather than the product.",
-      fr: "Tolllga est un système de gestion de pesées que j’ai développé pendant mon stage chez Advanced Quantum Technology. L’application et son code source restent privés : ce qui suit porte donc sur l’ingénierie derrière le projet plutôt que sur le produit.",
+      en: "A cross-platform industrial solution I can't name publicly. The application and its source stay private, so what follows is about the engineering behind it rather than the product.",
+      fr: "Une solution industrielle multiplateforme que je ne peux pas nommer publiquement. L’application et son code source restent privés : ce qui suit porte donc sur l’ingénierie derrière le projet plutôt que sur le produit.",
     },
     overview: {
       en: [
@@ -84,6 +148,7 @@ export const projects: Project[] = [
   },
   {
     slug: "boutique",
+    category: "personal",
     name: { en: "Boutique", fr: "Boutique" },
     tagline: {
       en: "A full-stack e-commerce demo — a React storefront and admin dashboard backed by a Spring Boot REST API.",
@@ -145,3 +210,44 @@ export const projects: Project[] = [
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+
+export type CreativeProject = {
+  name: string;
+  stack: string[];
+  description: Bi<string>;
+  repo: string;
+  image: string;
+};
+
+export const creativeProjects: CreativeProject[] = [
+  {
+    name: "Survivor Game",
+    stack: ["Godot 4", "C#"],
+    description: {
+      en: "2D zombie survival game, everything drawn in code.",
+      fr: "Jeu de survie zombie en 2D, entièrement dessiné en code.",
+    },
+    repo: "https://github.com/Nossayba-dev/SurvivorGame",
+    image: "/survivorGame.png",
+  },
+  {
+    name: "Blush Atelier",
+    stack: ["Godot 4"],
+    description: {
+      en: "3D dress-up studio with shaders and a photo mode.",
+      fr: "Studio d’habillage 3D avec shaders et un mode photo.",
+    },
+    repo: "https://github.com/Nossayba-dev/dress-upGame",
+    image: "/blushAtelier.jpg",
+  },
+  {
+    name: "Gesture Booth",
+    stack: ["Python", "OpenCV", "MediaPipe"],
+    image: "/gestureBooth.jpg",
+    description: {
+      en: "Photo booth controlled by hand signs.",
+      fr: "Photomaton piloté par des signes de la main.",
+    },
+    repo: "https://github.com/Nossayba-dev/camera-gesture-project",
+  },
+];

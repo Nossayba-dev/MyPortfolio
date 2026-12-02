@@ -26,9 +26,14 @@ export const hero = {
   hello: { en: "Hello, I’m", fr: "Bonjour, je suis" },
   basedIn: { en: "Based in", fr: "Basée à" },
   talk: { en: "Let’s talk", fr: "Discutons" },
+  downloadCv: { en: "Download my CV", fr: "Télécharger mon CV" },
   myWork: { en: "My work", fr: "Mon travail" },
   badgeText: { en: "CONTACT ME · CONTACT ME ·", fr: "CONTACTEZ-MOI · CONTACTEZ-MOI ·" },
   badgeAriaLabel: { en: "Go to the contact form", fr: "Aller au formulaire de contact" },
+  availability: {
+    en: "Available for .NET roles (Casablanca or remote) and freelance projects",
+    fr: "Disponible pour un poste .NET (Casablanca ou remote) et des missions freelance",
+  },
 } satisfies Record<string, Bi<string>>;
 
 export const about = {
@@ -49,16 +54,39 @@ export const resume = {
 } satisfies Record<string, Bi<string>>;
 
 export const portfolio = {
-  title: { en: "My recent work", fr: "Mes réalisations récentes" },
   private: { en: "Private", fr: "Privé" },
   viewProject: { en: "View project", fr: "Voir le projet" },
+} satisfies Record<string, Bi<string>>;
+
+export const professionalProjects = {
+  title: { en: "Professional projects", fr: "Projets professionnels" },
+  intro: {
+    en: "What I've built on the job for the company I work with — real constraints, real users, nothing from a tutorial.",
+    fr: "Ce que j’ai développé en poste pour l’entreprise avec qui je travaille — de vraies contraintes, de vrais utilisateurs, rien d’un tutoriel.",
+  },
+} satisfies Record<string, Bi<string>>;
+
+export const personalProjects = {
+  title: { en: "Personal projects", fr: "Projets personnels" },
+  intro: {
+    en: "Projects I started on my own time, outside work, to go deeper on a stack than any job has asked me to.",
+    fr: "Des projets lancés de mon côté, en dehors du travail, pour approfondir une techno plus qu’un poste ne l’exige.",
+  },
+} satisfies Record<string, Bi<string>>;
+
+export const creativeProjects = {
+  title: { en: "For fun & to learn", fr: "Pour le plaisir, pour apprendre" },
+  intro: {
+    en: "Small games and experiments built on the side to learn a new tool — Godot, computer vision — not to ship, just to see if I could.",
+    fr: "De petits jeux et expérimentations bricolés à côté pour apprendre un nouvel outil — Godot, vision par ordinateur — pas pour les publier, juste pour voir si j’y arrivais.",
+  },
 } satisfies Record<string, Bi<string>>;
 
 export const projectDetail = {
   back: { en: "← Back to portfolio", fr: "← Retour au portfolio" },
   confidentialNotice: {
-    en: "This was client work. The application and its source stay private — the write-up below covers the engineering, not the product.",
-    fr: "Il s’agissait d’un projet client. L’application et son code source restent privés — le texte ci-dessous porte sur l’ingénierie, pas sur le produit.",
+    en: "This was private work. The application and its source stay private — the write-up below covers the engineering, not the product.",
+    fr: "Il s’agissait d’un projet privé. L’application et son code source restent privés — le texte ci-dessous porte sur l’ingénierie, pas sur le produit.",
   },
   viewSource: { en: "View source", fr: "Voir le code source" },
   viewLarger: { en: "View larger", fr: "Agrandir" },

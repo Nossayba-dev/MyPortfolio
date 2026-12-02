@@ -38,10 +38,10 @@ export type Service = {
 export const services: Service[] = [
   {
     kind: { en: "Desktop", fr: "Bureau" },
-    title: { en: "Application development", fr: "Développement d’applications" },
+    title: { en: "Apps & hardware integration", fr: "Applications et intégration matérielle" },
     body: {
-      en: "Windows desktop applications built with C# and .NET, from the data layer up to the interface.",
-      fr: "Applications de bureau Windows conçues avec C# et .NET, de la couche de données jusqu’à l’interface.",
+      en: "Windows and Android apps that talk to hardware: serial port, USB, RS485, thermal printers.",
+      fr: "Applications Windows et Android qui communiquent avec du matériel : port série, USB, RS485, imprimantes thermiques.",
     },
   },
   {
@@ -72,8 +72,8 @@ export const services: Service[] = [
     kind: { en: "Back-end", fr: "Back-end" },
     title: { en: "APIs & services", fr: "API et services" },
     body: {
-      en: "REST APIs and server-side logic with ASP.NET Core, plus Java with Spring Boot and Node.js.",
-      fr: "API REST et logique serveur avec ASP.NET Core, ainsi que Java avec Spring Boot et Node.js.",
+      en: "REST APIs and server-side logic with ASP.NET Core, plus Java with Spring Boot.",
+      fr: "API REST et logique serveur avec ASP.NET Core, ainsi que Java avec Spring Boot.",
     },
   },
 ];
@@ -112,32 +112,42 @@ export type TimelineEntry = {
   title: Bi<string>;
   org: string;
   place: Bi<string>;
-  period: string;
+  period: Bi<string>;
   description?: Bi<string>;
 };
 
 export const timeline: TimelineEntry[] = [
   {
     kind: "work",
-    title: role,
+    title: { en: ".NET Developer (freelance)", fr: "Développeuse .NET (freelance)" },
     org: "Advanced Quantum Technology",
     place: location,
-    period: "May 2026 — Present",
+    period: { en: "May 2026 — Present", fr: "Mai 2026 — Aujourd’hui" },
     description: {
-      en: "Stayed on full-time after the internship, continuing as a .NET developer on the same team.",
-      fr: "Restée à temps plein après le stage, en tant que développeuse .NET au sein de la même équipe.",
+      en: "Sole developer of a cross-platform industrial solution (.NET MAUI Blazor Hybrid, Windows and Android): real-time data acquisition (serial, USB OTG, RS485), offline-first architecture with SQLite and server sync, ESC/POS thermal printing, authentication and role management.",
+      fr: "Seule développeuse d’une solution industrielle multiplateforme (.NET MAUI Blazor Hybrid, Windows et Android) : acquisition de données en temps réel (série, USB OTG, RS485), architecture hors ligne avec SQLite et synchronisation serveur, impression thermique ESC/POS, authentification et gestion des rôles.",
     },
   },
   {
     kind: "work",
-    title: { en: "Software Development Intern", fr: "Stagiaire développement logiciel" },
+    title: { en: ".NET Developer Intern", fr: "Stagiaire développeuse .NET" },
     org: "Advanced Quantum Technology",
     place: location,
-    period: "Feb 2026 — Apr 2026",
+    period: { en: "Feb 2026 — Apr 2026", fr: "Févr. 2026 — Avr. 2026" },
     description: {
-      en: "Built a cross-platform .NET MAUI application for an industrial client: serial hardware communication, offline local storage, and role-based access.",
-      fr: "Développement d’une application multiplateforme .NET MAUI pour un client industriel : communication série avec du matériel, stockage local hors ligne et accès par rôle.",
+      en: "First version of a .NET MAUI app: serial communication with hardware, local storage, role-based access (MVVM, dependency injection).",
+      fr: "Première version d’une application .NET MAUI : communication série avec le matériel, stockage local, accès par rôle (MVVM, injection de dépendances).",
     },
+  },
+  {
+    kind: "education",
+    title: {
+      en: "Engineering degree in Computer Science",
+      fr: "Cycle Ingénieur en Génie Informatique",
+    },
+    org: "SUP2I",
+    place: { en: "Casablanca", fr: "Casablanca" },
+    period: { en: "2026 — 2028 (part-time)", fr: "2026 — 2028 (temps aménagé)" },
   },
   {
     kind: "education",
@@ -147,7 +157,7 @@ export const timeline: TimelineEntry[] = [
     },
     org: "Faculté des Sciences Ben M’Sick",
     place: location,
-    period: "2023 — 2026",
+    period: { en: "2023 — 2026", fr: "2023 — 2026" },
     description: { en: "Graduated 2026.", fr: "Diplômée en 2026." },
   },
   {
@@ -155,7 +165,7 @@ export const timeline: TimelineEntry[] = [
     title: { en: "Full-Stack Coding Bootcamp", fr: "Bootcamp de développement full-stack" },
     org: "Geeks Institute",
     place: { en: "Mohammedia, Morocco", fr: "Mohammedia, Maroc" },
-    period: "May 2025 — Nov 2025",
+    period: { en: "May 2025 — Nov 2025", fr: "Mai 2025 — Nov. 2025" },
   },
   {
     kind: "education",
@@ -165,7 +175,7 @@ export const timeline: TimelineEntry[] = [
     },
     org: "Lycée Khadija Oum Al Mouminine",
     place: location,
-    period: "2022 — 2023",
+    period: { en: "2022 — 2023", fr: "2022 — 2023" },
   },
 ];
 

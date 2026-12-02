@@ -23,11 +23,12 @@ section[id] {
   scroll-margin-top: 96px;
 }
 
-/* Tolllga's own brand green, scoped to just its card and detail page. Every
-   rule elsewhere keeps using var(--violet)/var(--pink)/var(--tint) etc., so
-   redefining those tokens here is enough to turn the whole card or page
-   green without duplicating each individual rule. Dark mode gets its own
-   pass since the site-wide dark values would otherwise win by inheritance. */
+/* The private industrial-solution project's own brand green, scoped to just
+   its card and detail page. Every rule elsewhere keeps using
+   var(--violet)/var(--pink)/var(--tint) etc., so redefining those tokens
+   here is enough to turn the whole card or page green without duplicating
+   each individual rule. Dark mode gets its own pass since the site-wide
+   dark values would otherwise win by inheritance. */
 .accent-green {
   --violet: #16a34a;
   --violet-deep: #0f7a37;
@@ -90,6 +91,12 @@ section[id] {
 .section-title {
   font-size: clamp(2rem, 4.6vw, 3.25rem);
   max-width: 18ch;
+}
+
+.section-intro {
+  margin-top: 1rem;
+  max-width: 54ch;
+  font-size: 1.05rem;
 }
 
 .btn {
@@ -339,6 +346,9 @@ section[id] {
 .hero-content > *:nth-child(4) {
   animation-delay: 0.22s;
 }
+.hero-content > *:nth-child(5) {
+  animation-delay: 0.28s;
+}
 .hero-figure {
   animation-delay: 0.16s;
 }
@@ -389,6 +399,14 @@ section[id] {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.hero-availability {
+  margin-top: 0.85rem;
+  font-size: clamp(0.92rem, 1.6vw, 1rem);
+  color: var(--muted);
+  position: relative;
+  z-index: 1;
 }
 
 .hero-meta {
@@ -790,12 +808,16 @@ section[id] {
 .work-grid {
   margin-top: 2.75rem;
   display: grid;
-  /* auto-fit + a capped track: one project centers at a sensible width
-     instead of stretching edge to edge or leaving a lopsided empty column;
-     more projects wrap into the same grid automatically. */
-  grid-template-columns: repeat(auto-fit, minmax(300px, 560px));
-  justify-content: center;
-  gap: 1.5rem;
+  /* Fixed equal-width tracks, same pattern as .services-grid — cards sit in a
+     row from the left instead of centering/stretching when there are few. */
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+}
+
+@media (max-width: 700px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .work-card {
@@ -920,6 +942,94 @@ section[id] {
 
 .work-card:hover .work-card-link {
   color: var(--pink);
+}
+
+/* ---------- creative projects ---------- */
+
+.creative-grid {
+  margin-top: 2.75rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .creative-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .creative-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.creative-card {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--bg);
+  height: 100%;
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.creative-card:hover {
+  transform: translateY(-4px);
+  border-color: transparent;
+  box-shadow: 0 18px 40px -22px var(--card-shadow);
+}
+
+.creative-card-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--tint);
+  overflow: hidden;
+}
+
+.creative-card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.creative-card-initial {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  font-weight: 800;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.creative-card-body {
+  padding: 1.5rem;
+}
+
+.creative-card-kind {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.creative-card-body h3 {
+  margin-top: 0.55rem;
+  font-size: 1.2rem;
+}
+
+.creative-card-body p {
+  margin-top: 0.5rem;
+  font-size: 0.92rem;
 }
 
 /* ---------- contact ---------- */

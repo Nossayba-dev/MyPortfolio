@@ -87,7 +87,7 @@ function EntryList({ entries }: { entries: typeof timeline }) {
     <ul className="entry-list">
       {entries.map((entry, i) => (
         <li key={i} className="entry">
-          <span className="entry-period">{entry.period}</span>
+          <span className="entry-period">{pick(entry.period)}</span>
           <div className="entry-body">
             <h3>{pick(entry.title)}</h3>
             <p className="entry-org">
