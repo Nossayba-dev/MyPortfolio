@@ -46,7 +46,7 @@ export function Hero() {
               <Link className="btn btn-primary" to="/contact">
                 {pick(copy.talk)}
               </Link>
-              <a className="btn btn-outline" href="/CV_Nossayba_Abbara.pdf" download>
+              <a className="btn btn-outline" href={pick(copy.cvHref)} download>
                 {pick(copy.downloadCv)}
               </a>
               <button className="btn btn-outline" onClick={() => scrollTo("projects")}>

@@ -42,12 +42,12 @@ export const projects: Project[] = [
     },
     overview: {
       en: [
-        "The API handles the full lifecycle of a support ticket: creation, assignment, status changes and resolution, with three roles — client, agent and administrator — each seeing and doing only what their role allows.",
+        "The API handles the full lifecycle of a support ticket: creation, status changes and resolution, with three roles — client, agent and administrator — each seeing and doing only what their role allows.",
         "Authentication runs on JWT, with claims carrying the user's role so every endpoint can enforce access control without a round trip to the database. Listing endpoints support pagination and filtering, so the API stays usable once there are thousands of tickets instead of a dozen.",
         "The project carries 60 automated tests — unit tests around the business logic and integration tests that exercise the real HTTP pipeline — so changes to the API can be made with confidence rather than by hand-checking every endpoint.",
       ],
       fr: [
-        "L’API gère le cycle de vie complet d’un ticket de support : création, assignation, changements de statut et résolution, avec trois rôles — client, agent et administrateur — chacun ne voyant et ne pouvant faire que ce que son rôle autorise.",
+        "L’API gère le cycle de vie complet d’un ticket de support : création, changements de statut et résolution, avec trois rôles — client, agent et administrateur — chacun ne voyant et ne pouvant faire que ce que son rôle autorise.",
         "L’authentification repose sur JWT, avec le rôle de l’utilisateur porté dans les claims afin que chaque endpoint applique le contrôle d’accès sans aller interroger la base de données. Les endpoints de listing prennent en charge la pagination et le filtrage, pour que l’API reste utilisable avec des milliers de tickets et pas seulement une dizaine.",
         "Le projet compte 60 tests automatisés — des tests unitaires sur la logique métier et des tests d’intégration qui passent par le vrai pipeline HTTP — pour pouvoir faire évoluer l’API avec confiance plutôt qu’en vérifiant chaque endpoint à la main.",
       ],
@@ -95,7 +95,7 @@ export const projects: Project[] = [
       fr: "Deux applications Windows et Android : acquisition de données en temps réel depuis des équipements de mesure (série, USB, RS485), stockage hors ligne avec synchronisation serveur, impression thermique ESC/POS.",
     },
     year: "2026",
-    role: { en: "Developer — internship project", fr: "Développeuse — projet de stage" },
+    role: { en: "Internship, then freelance", fr: "Stage puis freelance" },
     stack: [".NET MAUI", "Blazor Hybrid", "SQLite"],
     confidential: true,
     accent: "green",

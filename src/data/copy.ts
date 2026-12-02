@@ -27,6 +27,7 @@ export const hero = {
   basedIn: { en: "Based in", fr: "Basée à" },
   talk: { en: "Let’s talk", fr: "Discutons" },
   downloadCv: { en: "Download my CV", fr: "Télécharger mon CV" },
+  cvHref: { en: "/CV_Nossayba_Abbara_EN.pdf", fr: "/CV_Nossayba_Abbara_FR.pdf" },
   myWork: { en: "My work", fr: "Mon travail" },
   badgeText: { en: "CONTACT ME · CONTACT ME ·", fr: "CONTACTEZ-MOI · CONTACTEZ-MOI ·" },
   badgeAriaLabel: { en: "Go to the contact form", fr: "Aller au formulaire de contact" },
@@ -85,8 +86,8 @@ export const creativeProjects = {
 export const projectDetail = {
   back: { en: "← Back to portfolio", fr: "← Retour au portfolio" },
   confidentialNotice: {
-    en: "This was private work. The application and its source stay private — the write-up below covers the engineering, not the product.",
-    fr: "Il s’agissait d’un projet privé. L’application et son code source restent privés — le texte ci-dessous porte sur l’ingénierie, pas sur le produit.",
+    en: "This is a private project. The application and its source stay private — the write-up below covers the engineering, not the product.",
+    fr: "C’est un projet privé. L’application et son code source restent privés — le texte ci-dessous porte sur l’ingénierie, pas sur le produit.",
   },
   viewSource: { en: "View source", fr: "Voir le code source" },
   viewLarger: { en: "View larger", fr: "Agrandir" },
