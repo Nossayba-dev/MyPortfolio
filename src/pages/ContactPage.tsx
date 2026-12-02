@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import emailjs from "@emailjs/browser";
 import { profile } from "../data/profile";
 import { contactPage as copy } from "../data/copy";
 import { Contact } from "../sections/Contact";
 import { useLanguage, type Bi } from "../lib/LanguageContext";
+
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID as string | undefined;
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string | undefined;
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string | undefined;
+const emailjsConfigured = Boolean(EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY);
 
 type Field = "firstName" | "lastName" | "email" | "phone" | "message";
 type Values = Record<Field, string>;
@@ -50,7 +56,8 @@ function validate(values: Values, pick: (bi: Bi<string>) => string): Errors {
 export function ContactPage() {
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState<"auto" | "mailto" | null>(null);
+  const [sending, setSending] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const { pick } = useLanguage();
 
@@ -79,17 +86,7 @@ export function ContactPage() {
     setErrors((e) => (e[field] ? { ...e, [field]: undefined } : e));
   }
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const found = validate(values, pick);
-    setErrors(found);
-
-    const firstInvalid = (Object.keys(found) as Field[])[0];
-    if (firstInvalid) {
-      formRef.current?.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
-      return;
-    }
-
+  function sendViaMailto() {
     const subject = `${pick(copy.mailSubject)} ${values.firstName} ${values.lastName}`;
     const body = [
       `${pick(copy.mailNameLabel)}: ${values.firstName} ${values.lastName}`,
@@ -101,10 +98,48 @@ export function ContactPage() {
       .filter(Boolean)
       .join("\n");
 
-    setSent(true);
+    setSent("mailto");
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
       subject,
     )}&body=${encodeURIComponent(body)}`;
+  }
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const found = validate(values, pick);
+    setErrors(found);
+
+    const firstInvalid = (Object.keys(found) as Field[])[0];
+    if (firstInvalid) {
+      formRef.current?.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
+      return;
+    }
+
+    if (!emailjsConfigured) {
+      sendViaMailto();
+      return;
+    }
+
+    setSending(true);
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID!,
+        EMAILJS_TEMPLATE_ID!,
+        {
+          first_name: values.firstName,
+          last_name: values.lastName,
+          from_email: values.email,
+          phone: values.phone,
+          message: values.message,
+        },
+        { publicKey: EMAILJS_PUBLIC_KEY! },
+      );
+      setSent("auto");
+    } catch {
+      sendViaMailto();
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -132,14 +167,15 @@ export function ContactPage() {
                 {pick(copy.sentThanks)} {values.firstName}.
               </h2>
               <p>
-                {pick(copy.sentBody)} <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+                {pick(sent === "auto" ? copy.sentBody : copy.sentBodyFallback)}{" "}
+                <a href={`mailto:${profile.email}`}>{profile.email}</a>.
               </p>
               <button
                 type="button"
                 className="btn btn-outline"
                 onClick={() => {
                   setValues(EMPTY);
-                  setSent(false);
+                  setSent(null);
                 }}
               >
                 {pick(copy.writeAnother)}
@@ -215,8 +251,8 @@ export function ContactPage() {
                 )}
               </div>
 
-              <button type="submit" className="btn btn-primary form-submit">
-                {pick(copy.submit)}
+              <button type="submit" className="btn btn-primary form-submit" disabled={sending}>
+                {sending ? pick(copy.sending) : pick(copy.submit)}
               </button>
             </form>
           )}

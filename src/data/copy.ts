@@ -135,10 +135,15 @@ export const contactPage = {
     fr: "Merci d’écrire un peu plus — au moins 10 caractères.",
   },
   submit: { en: "Send message", fr: "Envoyer le message" },
+  sending: { en: "Sending…", fr: "Envoi en cours…" },
   sentThanks: { en: "Thanks,", fr: "Merci," },
   sentBody: {
-    en: "Your email app should have opened with the message ready to send. If nothing happened, email me directly at",
-    fr: "Votre application e-mail a dû s’ouvrir avec le message prêt à être envoyé. Si rien ne s’est passé, écrivez-moi directement à",
+    en: "Your message has been sent — I’ll get back to you soon. You can also email me directly at",
+    fr: "Votre message a été envoyé — je vous répondrai rapidement. Vous pouvez aussi m’écrire directement à",
+  },
+  sentBodyFallback: {
+    en: "Couldn’t send that automatically, so your email app should have opened with the message ready to send instead. If nothing happened, email me directly at",
+    fr: "L’envoi automatique n’a pas fonctionné, votre application e-mail a donc dû s’ouvrir avec le message prêt à être envoyé. Si rien ne s’est passé, écrivez-moi directement à",
   },
   writeAnother: { en: "Write another message", fr: "Écrire un autre message" },
   mailSubject: {
